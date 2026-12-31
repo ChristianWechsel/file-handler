@@ -33,3 +33,8 @@ variable "github_owner" {
   description = "GitHub Owner"
 }
 
+variable "npm_secret_name" {
+  type        = string
+  description = "Name des Secrets im Secret Manager für das NPM-Token."
+}
+

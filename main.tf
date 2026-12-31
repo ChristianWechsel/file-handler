@@ -29,13 +29,14 @@ resource "google_cloudbuild_trigger" "main_branch_trigger" {
 
   filename = "cloudbuild.yaml"
   substitutions = {
+    _NPM_SECRET_NAME = var.npm_secret_name
   }
 }
 
 resource "google_cloudbuild_trigger" "tag_release_trigger" {
   name            = "${var.github_repo_name}-tag-trigger"
   location        = var.location
-  description     = "Publishes to npm for every Git tag matching v*"
+  description     = "Stages package on npm for every Git tag matching v*"
   service_account = data.google_service_account.cloudbuild_sa.id
   
   repository_event_config {
@@ -48,6 +49,6 @@ resource "google_cloudbuild_trigger" "tag_release_trigger" {
 
   filename = "cloudbuild.yaml"
   substitutions = {
-
+    _NPM_SECRET_NAME = var.npm_secret_name
   }  
 }

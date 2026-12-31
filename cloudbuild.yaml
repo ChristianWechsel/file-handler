@@ -13,6 +13,7 @@ steps:
 
   - name: "node:24"
     entrypoint: "bash"
+    secretEnv: ["NPM_TOKEN"]
     args:
       - "-c"
       - |
@@ -20,6 +21,7 @@ steps:
         if [ -n "$TAG_NAME" ]; then
           echo "Tag release detected ($TAG_NAME). Preparing public npm publish..."
           npm install -g npm@latest
+          npm config set //registry.npmjs.org/:_authToken "$$NPM_TOKEN"
           npm stage publish
           npm stage list
         else
@@ -27,6 +29,11 @@ steps:
           npm run build-prod
           npm pack --dry-run
         fi
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/$PROJECT_ID/secrets/${_NPM_SECRET_NAME}/versions/latest
+      env: NPM_TOKEN
 
 options:
   logging: CLOUD_LOGGING_ONLY
