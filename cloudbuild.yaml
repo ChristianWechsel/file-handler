@@ -8,7 +8,7 @@ steps:
     entrypoint: "semgrep"
     args:
       - "scan"
-      - "--config auto"
+      - "--config=auto"
       - "--error"
       - "src"
 
