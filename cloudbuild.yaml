@@ -9,6 +9,7 @@ steps:
       - "scan"
       - "--config=p/typescript"
       - "--config=p/secrets"
+      - "--severity=WARNING"
       - "--severity=ERROR"
       - "--error"
       - "--metrics=off"
