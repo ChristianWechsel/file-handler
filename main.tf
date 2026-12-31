@@ -29,9 +29,6 @@ resource "google_cloudbuild_trigger" "main_branch_trigger" {
 
   filename = "cloudbuild.yaml"
   substitutions = {
-    _SCOPE = var.npm_scope
-    _GAR_REPOSITORY = var.npm_repository_id
-    _NPM_SECRET_NAME = var.npm_secret_name
   }
 }
 
@@ -51,8 +48,6 @@ resource "google_cloudbuild_trigger" "tag_release_trigger" {
 
   filename = "cloudbuild.yaml"
   substitutions = {
-    _SCOPE = var.npm_scope
-    _GAR_REPOSITORY = var.npm_repository_id
-    _NPM_SECRET_NAME = var.npm_secret_name
+
   }  
 }

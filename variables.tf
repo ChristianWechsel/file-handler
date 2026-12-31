@@ -33,17 +33,3 @@ variable "github_owner" {
   description = "GitHub Owner"
 }
 
-variable "npm_scope" {
-  type        = string
-  description = "Scope of npm project"
-}
-
-variable "npm_repository_id" {
-  type        = string
-  description = "Name des Artifact Registry Repositories für npm."
-}
-
-variable "npm_secret_name" {
-  type        = string
-  description = "Name des Secrets im Secret Manager für den NPM-Token."
-}
