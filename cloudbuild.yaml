@@ -3,6 +3,17 @@ steps:
     entrypoint: "npm"
     args: ["audit", "--audit-level=high"]
 
+  - name: "semgrep/semgrep"
+    entrypoint: "semgrep"
+    args:
+      - "scan"
+      - "--config=p/typescript"
+      - "--config=p/secrets"
+      - "--severity=ERROR"
+      - "--error"
+      - "--metrics=off"
+      - "src"
+
   - name: "node:24"
     entrypoint: "npm"
     args: ["ci"]
