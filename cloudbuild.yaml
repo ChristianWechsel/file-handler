@@ -22,7 +22,7 @@ steps:
           echo "Tag release detected ($TAG_NAME). Preparing public npm publish..."
           npm install -g npm@latest
           npm config set //registry.npmjs.org/:_authToken "$$NPM_TOKEN"
-          npm stage publish
+          npm stage publish --access public
           npm stage list
         else
           echo "Internal push detected. Test publish."
