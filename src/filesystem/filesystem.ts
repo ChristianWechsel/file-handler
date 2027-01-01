@@ -1,6 +1,6 @@
-import { readdirSync } from "node:fs";
-import { join, relative } from "node:path";
-import { Readable } from "node:stream";
+import { readdirSync } from "fs";
+import { join, relative } from "path";
+import { Readable } from "stream";
 import type { FilesystemEntry } from "./types.js";
 
 export class ReadFilesystemStream extends Readable {
