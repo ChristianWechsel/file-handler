@@ -24,7 +24,9 @@ export class ReadFilesystemStream extends Readable {
   private *iterateDirectory(
     directory: string,
   ): Generator<FilesystemEntry | null, void, unknown> {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    for (const entry of readdirSync(directory, {
+      withFileTypes: true,
+    })) {
       if (entry.isFile()) {
         const item: FilesystemEntry = {
           name: entry.name,
