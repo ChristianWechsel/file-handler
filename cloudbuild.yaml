@@ -12,6 +12,19 @@ steps:
       - "--error"
       - "src"
 
+  # https://trivy.dev/docs/latest/guide/
+  - name: "aquasec/trivy"
+    entrypoint: "trivy"
+    args:
+      - "fs"
+      - "--scanners=vuln,secret,misconfig,license"
+      - "--severity=MEDIUM,HIGH,CRITICAL"
+      - "--include-deprecated-checks=true"
+      - "--include-dev-deps=true"
+      - "--ignore-unfixed"
+      - "--exit-code=1"
+      - "."
+
   - name: "node:24"
     entrypoint: "npm"
     args: ["ci"]
