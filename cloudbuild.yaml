@@ -4,7 +4,7 @@ steps:
     args: ["audit", "--audit-level=high"]
 
   # https://docs.semgrep.dev/getting-started/quickstart-ce
-  - sast
+  - id: "sast"
     name: "semgrep/semgrep"
     entrypoint: "semgrep"
     args:
@@ -37,7 +37,7 @@ steps:
     args:
       - "fs"
       - "--scanners=license"
-      - "--severity=HIGH,CRITICAL"
+      - "--severity=MEDIUM,HIGH,CRITICAL"
       - "--exit-code=1"
       - "."
 
