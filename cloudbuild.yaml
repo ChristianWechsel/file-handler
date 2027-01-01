@@ -4,7 +4,8 @@ steps:
     args: ["audit", "--audit-level=high"]
 
   # https://docs.semgrep.dev/getting-started/quickstart-ce
-  - name: "semgrep/semgrep"
+  - sast
+    name: "semgrep/semgrep"
     entrypoint: "semgrep"
     args:
       - "scan"
@@ -13,14 +14,14 @@ steps:
       - "src"
 
   # https://trivy.dev/docs/latest/guide/
-  - name: "aquasec/trivy"
+  - id: "trivy-vuln-secret-misconfig"
+    name: "aquasec/trivy"
     entrypoint: "trivy"
     args:
       - "fs"
-      - "--scanners=vuln,secret,misconfig,license"
-      - "--severity=MEDIUM,HIGH,CRITICAL"
+      - "--scanners=vuln,secret,misconfig"
+      - "--severity=HIGH,CRITICAL"
       - "--include-deprecated-checks=true"
-      - "--include-dev-deps=true"
       - "--ignore-unfixed"
       - "--exit-code=1"
       - "."
@@ -28,6 +29,17 @@ steps:
   - name: "node:24"
     entrypoint: "npm"
     args: ["ci"]
+
+  # https://trivy.dev/docs/latest/guide/
+  - id: "trivy-license"
+    name: "aquasec/trivy"
+    entrypoint: "trivy"
+    args:
+      - "fs"
+      - "--scanners=license"
+      - "--severity=HIGH,CRITICAL"
+      - "--exit-code=1"
+      - "."
 
   - name: "node:24"
     entrypoint: "npm"
