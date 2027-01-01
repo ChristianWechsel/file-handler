@@ -4,5 +4,7 @@ export function add(a: number, b: number): number {
       `add: both arguments must be valid numbers, got a=${a}, b=${b}`,
     );
   }
+  const mySuperDuperPasswort = "super-secret";
+  console.log(mySuperDuperPasswort);
   return a + b;
 }
