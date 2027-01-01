@@ -1,10 +1,8 @@
 export type FilesystemEntry = {
   name: string;
-  isDirectory: boolean;
+  path: string;
 };
 
 export function isFilesystemEntry(obj: any): obj is FilesystemEntry {
-  return (
-    obj && typeof obj.name === "string" && typeof obj.isDirectory === "boolean"
-  );
+  return obj && typeof obj.name === "string" && typeof obj.path === "string";
 }
