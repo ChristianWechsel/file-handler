@@ -3,6 +3,14 @@ steps:
     entrypoint: "npm"
     args: ["audit", "--audit-level=high"]
 
+  - id: "secrets in repo"
+    name: "gcr.io/cloud-builders/git"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        echo _URL
+
   # https://docs.semgrep.dev/getting-started/quickstart-ce
   - id: "sast"
     name: "semgrep/semgrep"
