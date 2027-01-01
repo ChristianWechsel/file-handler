@@ -23,6 +23,7 @@ export class ReadFilesystemStream extends Readable {
 
   private *iterateDirectory(
     directory: string,
+    nestedLevel = 0,
   ): Generator<FilesystemEntry | null, void, unknown> {
     for (const entry of readdirSync(directory, {
       withFileTypes: true,
@@ -34,9 +35,14 @@ export class ReadFilesystemStream extends Readable {
         };
         yield item;
       } else if (entry.isDirectory()) {
-        yield* this.iterateDirectory(join(directory, entry.name));
+        yield* this.iterateDirectory(
+          join(directory, entry.name),
+          nestedLevel + 1,
+        );
       }
     }
-    yield null; // Signal the end of the generator
+    if (nestedLevel === 0) {
+      yield null; // Signal the end of the generator
+    }
   }
 }

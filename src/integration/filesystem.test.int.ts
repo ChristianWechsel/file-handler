@@ -1,32 +1,64 @@
 import { ReadFilesystemStream } from "../filesystem/filesystem.js";
 import { isFilesystemEntry } from "../filesystem/types.js";
 
+type Dirent = {
+  name: string;
+  parentPath: string;
+  isFile: () => boolean;
+  isDirectory: () => boolean;
+  isBlockDevice: () => boolean;
+  isCharacterDevice: () => boolean;
+  isSymbolicLink: () => boolean;
+  isFIFO: () => boolean;
+  isSocket: () => boolean;
+};
+
 const mockRootDirectory =
   "/home/christian/Programmierung/open-source/file-handler/test-files";
-const mockNestedDirectory =
-  "/home/christian/Programmierung/open-source/file-handler/test-files/folderA";
 
 jest.mock("fs", () => ({
   readdirSync: jest.fn().mockImplementation((path) => {
     if (path === mockRootDirectory) {
       return [
-        createDirent("IMG-20221002-WA0001 (1).jpg", path, "file"),
-        createDirent("IMG-20221002-WA0001.jpg", path, "file"),
+        createDirent("FileRoot1.jpg", path, "file"),
+        createDirent("FileRoot2.jpg", path, "file"),
         createDirent("folderA", path, "directory"),
+        createDirent("folderC", path, "directory"),
       ];
-    } else if (path === mockNestedDirectory) {
+    } else if (
+      path ===
+      "/home/christian/Programmierung/open-source/file-handler/test-files/folderA"
+    ) {
       return [
-        createDirent("IMG-20221002-WA0000 (1).jpg", path, "file"),
-        createDirent("IMG-20221002-WA0000.jpg", path, "file"),
+        createDirent("FolderA1.jpg", path, "file"),
+        createDirent("FolderA2.jpg", path, "file"),
+        createDirent("folderB", path, "directory"),
       ];
-    }
-    return [];
+    } else if (
+      path ===
+      "/home/christian/Programmierung/open-source/file-handler/test-files/folderA/folderB"
+    ) {
+      return [
+        createDirent("FolderB1.jpg", path, "file"),
+        createDirent("FolderB2.jpg", path, "file"),
+      ];
+    } else if (
+      path ===
+      "/home/christian/Programmierung/open-source/file-handler/test-files/folderC"
+    ) {
+      return [createDirent("folderD", path, "directory")];
+    } else if (
+      path ===
+      "/home/christian/Programmierung/open-source/file-handler/test-files/folderC/folderD"
+    ) {
+      return [];
+    } else return [];
 
     function createDirent(
       name: string,
       parentPath: string,
       entryType: "file" | "directory",
-    ) {
+    ): Dirent {
       return {
         name,
         parentPath,
@@ -63,24 +95,32 @@ describe("Filesystem", () => {
       filesystem.on("end", () => {
         try {
           const total = chunks.filter((item) => isFilesystemEntry(item));
-          expect(total).toHaveLength(4);
+          expect(total).toHaveLength(6);
           expect(total).toEqual(
             expect.arrayContaining([
               {
-                name: "IMG-20221002-WA0000 (1).jpg",
-                path: "folderA",
-              },
-              {
-                name: "IMG-20221002-WA0000.jpg",
-                path: "folderA",
-              },
-              {
-                name: "IMG-20221002-WA0001 (1).jpg",
+                name: "FileRoot1.jpg",
                 path: "",
               },
               {
-                name: "IMG-20221002-WA0001.jpg",
+                name: "FileRoot2.jpg",
                 path: "",
+              },
+              {
+                name: "FolderA1.jpg",
+                path: "folderA",
+              },
+              {
+                name: "FolderA2.jpg",
+                path: "folderA",
+              },
+              {
+                name: "FolderB1.jpg",
+                path: "folderA/folderB",
+              },
+              {
+                name: "FolderB2.jpg",
+                path: "folderA/folderB",
               },
             ]),
           );
