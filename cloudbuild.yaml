@@ -3,13 +3,13 @@ steps:
     entrypoint: "npm"
     args: ["audit", "--audit-level=high"]
 
-  - id: "secrets in repo"
+  - id: "git-unshallow"
     name: "gcr.io/cloud-builders/git"
-    entrypoint: "bash"
-    args:
-      - "-c"
-      - |
-        echo _URL
+    args: ["fetch", "--unshallow"]
+
+  - id: "gitleaks"
+    name: "zricethezav/gitleaks"
+    args: ["git", "--no-banner", "--redact", "."]
 
   # https://docs.semgrep.dev/getting-started/quickstart-ce
   - id: "sast"
